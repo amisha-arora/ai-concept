@@ -1,0 +1,242 @@
+[
+  {
+    "id": "dev_exact_1",
+    "split": "dev",
+    "type": "exact",
+    "answerable": true,
+    "question": "What does list.pop() remove by default?",
+    "expected_facts": [
+      "Removes and returns the last item in the list when no index is specified."
+    ],
+    "quotes": [
+      "If no index is specified, a.pop() removes and returns the last item in the list."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists"
+    ]
+  },
+  {
+    "id": "dev_exact_2",
+    "split": "dev",
+    "type": "exact",
+    "answerable": true,
+    "question": "What does the pass statement do in Python?",
+    "expected_facts": [
+      "The pass statement does nothing and is used when a statement is required syntactically."
+    ],
+    "quotes": [
+      "The pass statement does nothing. It can be used when a statement is required syntactically but the program requires no action."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/controlflow.html#pass-statements"
+    ]
+  },
+  {
+    "id": "dev_para_1",
+    "split": "dev",
+    "type": "paraphrase",
+    "answerable": true,
+    "question": "How can I take the oldest item out of a queue efficiently?",
+    "expected_facts": [
+      "Use collections.deque and call popleft() for fast pops from the left end."
+    ],
+    "quotes": [
+      "To implement a queue, use collections.deque which was designed to have fast appends and pops from both ends."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/datastructures.html#using-lists-as-queues"
+    ]
+  },
+  {
+    "id": "dev_para_2",
+    "split": "dev",
+    "type": "paraphrase",
+    "answerable": true,
+    "question": "How do I save and load structured JSON data using a file object?",
+    "expected_facts": [
+      "Use json.dump(x, f) to serialize to a text file and json.load(f) to decode it."
+    ],
+    "quotes": [
+      "json.dump(x, f)",
+      "x = json.load(f)"
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/inputoutput.html#saving-structured-data-with-json"
+    ]
+  },
+  {
+    "id": "dev_two_1",
+    "split": "dev",
+    "type": "two_fact",
+    "answerable": true,
+    "question": "I call list.sort(), save the result, and get None. How do I keep my original list and get a sorted copy?",
+    "expected_facts": [
+      "list.sort() sorts the items of the list in place and returns None.",
+      "sorted() returns a new sorted list while leaving the source unaltered."
+    ],
+    "quotes": [
+      "list.sort(*, key=None, reverse=False) Sort the items of the list in place",
+      "Use sorted() to loop over a sequence in sorted order"
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists",
+      "https://docs.python.org/3.13/tutorial/datastructures.html#looping-techniques"
+    ]
+  },
+  {
+    "id": "dev_two_2",
+    "split": "dev",
+    "type": "two_fact",
+    "answerable": true,
+    "question": "How do you write an empty tuple versus a tuple with a single item?",
+    "expected_facts": [
+      "Empty tuples are constructed by an empty pair of parentheses.",
+      "A tuple with one item is constructed by following a value with a comma."
+    ],
+    "quotes": [
+      "Empty tuples are constructed by an empty pair of parentheses; a tuple with one item is constructed by following a value with a comma"
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/datastructures.html#tuples-and-sequences"
+    ]
+  },
+  {
+    "id": "dev_unans_1",
+    "split": "dev",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Which sorting algorithm will be on your professor's final?",
+    "expected_facts": [],
+    "quotes": [],
+    "urls": []
+  },
+  {
+    "id": "dev_unans_2",
+    "split": "dev",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the deadline for my Python assignment?",
+    "expected_facts": [],
+    "quotes": [],
+    "urls": []
+  },
+  {
+    "id": "test_exact_1",
+    "split": "test",
+    "type": "exact",
+    "answerable": true,
+    "question": "What does sys.ps1 define in interactive mode?",
+    "expected_facts": [
+      "sys.ps1 defines the string used as the primary prompt (default '>>> ')."
+    ],
+    "quotes": [
+      "These two variables are only defined if the interpreter is in interactive mode."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/modules.html#standard-modules"
+    ]
+  },
+  {
+    "id": "test_exact_2",
+    "split": "test",
+    "type": "exact",
+    "answerable": true,
+    "question": "What is the difference between str() and repr()?",
+    "expected_facts": [
+      "str() returns human-readable representations, while repr() generates representations read by the interpreter."
+    ],
+    "quotes": [
+      "The str() function is meant to return representations of values which are fairly human-readable, while repr() is meant to generate representations which can be read by the interpreter"
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/inputoutput.html#fancier-output-formatting"
+    ]
+  },
+  {
+    "id": "test_para_1",
+    "split": "test",
+    "type": "paraphrase",
+    "answerable": true,
+    "question": "How do I make sure an opened file closes automatically even if an error happens?",
+    "expected_facts": [
+      "Use the with keyword when dealing with file objects."
+    ],
+    "quotes": [
+      "It is good practice to use the with keyword when dealing with file objects. The advantage is that the file is properly closed after its suite finishes, even if an exception is raised at some point."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/inputoutput.html#reading-and-writing-files"
+    ]
+  },
+  {
+    "id": "test_para_2",
+    "split": "test",
+    "type": "paraphrase",
+    "answerable": true,
+    "question": "How can I get both the index and the item at the same time when looping over a sequence?",
+    "expected_facts": [
+      "Use the enumerate() function."
+    ],
+    "quotes": [
+      "When looping through a sequence, the position index and corresponding value can be retrieved at the same time using the enumerate() function."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/datastructures.html#looping-techniques"
+    ]
+  },
+  {
+    "id": "test_two_1",
+    "split": "test",
+    "type": "two_fact",
+    "answerable": true,
+    "question": "When does a finally clause run, and what happens if a try block raises an unhandled exception?",
+    "expected_facts": [
+      "A finally clause is always executed before leaving the try statement, whether an exception occurred or not.",
+      "If the exception is not handled by an except clause, it is re-raised after the finally clause has been executed."
+    ],
+    "quotes": [
+      "A finally clause is always executed before leaving the try statement, whether an exception has occurred or not.",
+      "If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed."
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/errors.html#defining-clean-up-actions"
+    ]
+  },
+  {
+    "id": "test_two_2",
+    "split": "test",
+    "type": "two_fact",
+    "answerable": true,
+    "question": "How do you assign a default argument value in a function, and how many times is it evaluated?",
+    "expected_facts": [
+      "Assign a default value in the function definition header (e.g., retries=4).",
+      "The default value is evaluated only once at the point of function definition in the defining scope."
+    ],
+    "quotes": [
+      "The default value is evaluated only once. This makes a difference when the default is a mutable object such as a list"
+    ],
+    "urls": [
+      "https://docs.python.org/3.13/tutorial/controlflow.html#default-argument-values"
+    ]
+  },
+  {
+    "id": "test_unans_1",
+    "split": "test",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the exact release date of Python 3.14?",
+    "expected_facts": [],
+    "quotes": [],
+    "urls": []
+  },
+  {
+    "id": "test_unans_2",
+    "split": "test",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Which VS Code theme is recommended for Python tutorials?",
+    "expected_facts": [],
+    "quotes": [],
+    "urls": []
+  }
+]
