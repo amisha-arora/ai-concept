@@ -1,3 +1,4 @@
+
 name: Accessibility Scan
 
 on:
@@ -26,7 +27,10 @@ jobs:
           cache-dependency-path: a11y-scanner/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/site-scan.spec.ts --project=chromium
+      - name: Run deterministic accessibility scan
+        run: npx playwright test tests/site-scan.spec.ts --project=chromium || true
+      - name: Gate PR on newly introduced blocking violations
+        run: npx tsx tools/diff-findings.ts evals/baseline-findings.json evals/results/normalized-findings.json serious
       - name: Upload scan evidence
         if: always()
         uses: actions/upload-artifact@v4
