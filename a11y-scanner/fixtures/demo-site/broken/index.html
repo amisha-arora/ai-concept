@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Shop Demo - Broken</title>
+  <style>
+    .hidden { display: none; }
+    .modal { position: fixed; inset: 20%; background: #fff; border: 1px solid #333; padding: 16px; }
+  </style>
+</head>
+<body>
+  <button id="menu-btn"><svg width="16" height="16"></svg></button>
+  <nav id="nav" class="hidden">
+    <a href="/checkout" style="color:#aaa; background:#fff;">Go to Checkout</a>
+  </nav>
+
+  <img src="banner.png" />
+  <button id="open-modal">Quick Help</button>
+
+  <div id="help-modal" class="modal hidden">
+    <p>Need help with your order?</p>
+    <button id="close-modal">X</button>
+  </div>
+
+  <script>
+    document.getElementById('menu-btn').onclick = () =>
+      document.getElementById('nav').classList.toggle('hidden');
+    document.getElementById('open-modal').onclick = () =>
+      document.getElementById('help-modal').classList.remove('hidden');
+    document.getElementById('close-modal').onclick = () =>
+      document.getElementById('help-modal').classList.add('hidden');
+  </script>
+</body>
+</html>

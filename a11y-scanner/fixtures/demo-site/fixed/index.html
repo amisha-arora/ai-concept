@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Shop Demo - Fixed</title>
+  <style>
+  .hidden { display: none; }
+  .modal { position: fixed; inset: 20%; background: #fff; border: 2px solid #222; padding: 16px; }
+
+  /* Ensure interactive targets meet WCAG 2.2 AA (24x24px minimum) */
+  button,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 6px 12px;
+  }
+
+  nav {
+    margin-top: 8px;
+  }
+</style>
+
+</head>
+<body>
+  <header>
+    <button id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+      Menu
+    </button>
+    <nav id="nav" class="hidden" aria-label="Main navigation">
+      <a href="/checkout" style="color:#111; background:#fff;">Go to Checkout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to the Shop</h1>
+    <img src="banner.png" alt="Seasonal sale banner" />
+    <button id="open-modal">Quick Help</button>
+
+    <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Order Help</h2>
+      <p>Need help with your order?</p>
+      <button id="close-modal" aria-label="Close dialog">Close</button>
+    </div>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const nav = document.getElementById('nav');
+    menuBtn.onclick = () => {
+      const open = !nav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    document.getElementById('open-modal').onclick = () =>
+      document.getElementById('help-modal').classList.remove('hidden');
+    document.getElementById('close-modal').onclick = () =>
+      document.getElementById('help-modal').classList.add('hidden');
+  </script>
+</body>
+</html>

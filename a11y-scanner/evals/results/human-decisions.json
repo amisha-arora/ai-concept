@@ -1,0 +1,12 @@
+{
+  "target-size::home-menu-open::a": {
+    "decision": "confirmed",
+    "note": "",
+    "updatedAt": "2026-12-29T10:59:06.204Z"
+  },
+  "button-name::home-default::#menu-btn": {
+    "decision": "needs_fix",
+    "note": "",
+    "updatedAt": "2026-12-29T10:59:12.975Z"
+  }
+}

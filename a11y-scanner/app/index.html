@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>A11y Reviewer Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; color: #111; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 20px; }
+    button { padding: 8px 14px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+    button.primary { background: #111; color: #fff; border-color: #111; }
+    .card { background: #fff; border: 1px solid #e2e4e8; border-radius: 8px; padding: 16px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 260px; gap: 16px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .badge { font-size: 12px; padding: 3px 8px; border-radius: 99px; background: #eef0f4; }
+    .badge.scanner { background: #fee2e2; color: #991b1b; }
+    .badge.ai { background: #dbeafe; color: #1e40af; }
+    .badge.human { background: #dcfce7; color: #166534; }
+    code, pre { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    pre { padding: 8px; overflow-x: auto; }
+    img { width: 100%; border: 1px solid #e5e7eb; border-radius: 6px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+    .meta { font-size: 13px; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Accessibility Reviewer Dashboard</h1>
+      <div id="status" class="meta">Loading findings...</div>
+    </div>
+    <button id="run-scan" class="primary">Run Async Scan</button>
+  </header>
+
+  <main id="list"></main>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadResults() {
+      const res = await fetch('/api/results');
+      const data = await res.json();
+      const items = data.items || [];
+      document.getElementById('status').textContent = `${items.length} findings loaded`;
+
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+
+      for (const item of items) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            <strong>${escapeHtml(item.id)}</strong>
+            <div class="badges">
+              <span class="badge scanner">Scanner: ${escapeHtml(item.scanner_severity)}</span>
+              <span class="badge ai">AI Priority: ${escapeHtml(item.ai_priority)}</span>
+              <span class="badge human">Human: ${escapeHtml(item.human_decision)}</span>
+            </div>
+            <p class="meta">
+              <strong>Selector:</strong> <code>${escapeHtml(item.selector)}</code> &nbsp;|&nbsp;
+              <strong>Evidence:</strong> ${(item.evidence_ids || []).map((e) => `<code>${escapeHtml(e)}</code>`).join(' ')}
+            </p>
+            ${item.snippet ? `<pre>${escapeHtml(item.snippet)}</pre>` : ''}
+            ${item.ai_explanation ? `<p><strong>AI Explanation:</strong> ${escapeHtml(item.ai_explanation)}</p>` : ''}
+            ${item.ai_fix ? `<p><strong>Recommended Fix:</strong> ${escapeHtml(item.ai_fix)}</p>` : ''}
+            <div class="actions">
+              <button data-id="${escapeHtml(item.id)}" data-decision="confirmed">Confirm</button>
+              <button data-id="${escapeHtml(item.id)}" data-decision="needs_fix">Needs Fix</button>
+              <button data-id="${escapeHtml(item.id)}" data-decision="dismissed">Dismiss</button>
+            </div>
+          </div>
+          <div>
+            <img src="/screenshots/${encodeURIComponent(item.screenshot)}" alt="Evidence screenshot for ${escapeHtml(item.state)}" onerror="this.style.display='none'" />
+          </div>
+        `;
+        list.appendChild(card);
+      }
+
+      list.querySelectorAll('button[data-decision]').forEach((btn) => {
+        btn.onclick = async () => {
+          await fetch('/api/decisions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: btn.dataset.id, decision: btn.dataset.decision, note: '' }),
+          });
+          loadResults();
+        };
+      });
+    }
+
+    document.getElementById('run-scan').onclick = async () => {
+      const status = document.getElementById('status');
+      status.textContent = 'Starting async scan job...';
+      const res = await fetch('/api/scan', { method: 'POST' });
+      const job = await res.json();
+      const poll = setInterval(async () => {
+        const s = await (await fetch(`/api/scan/${job.id}`)).json();
+        status.textContent = `Scan job ${job.id}: ${s.status}`;
+        if (s.status !== 'running') {
+          clearInterval(poll);
+          loadResults();
+        }
+      }, 2000);
+    };
+
+    loadResults();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "finding_id": "vision-home-default-001",
+    "status": "review_candidate",
+    "category": "alt-text-meaning",
+    "severity": "moderate",
+    "selector": "img",
+    "evidence_ids": [
+      "shot-home-default"
+    ],
+    "user_impact": "Screen reader users may encounter uninformative or missing alternative text next to the 'Quick Help' button, making it difficult to understand the purpose of the adjacent icon.",
+    "plain_language_explanation": "The image next to the 'Quick Help' label needs to be evaluated to ensure its alternative text accurately conveys its function or is properly hidden if purely decorative.",
+    "recommended_fix": "Review the alt attribute on the image element. If it is decorative, use alt=\"\", or provide a descriptive alt attribute if it conveys unique information.",
+    "verification": "Inspect the HTML markup for the image element to verify that an appropriate alt attribute is present and meaningful."
+  },
+  {
+    "finding_id": "vision-home-menu-open-001",
+    "status": "review_candidate",
+    "category": "alt-text-meaning",
+    "severity": "moderate",
+    "selector": "img",
+    "evidence_ids": [
+      "shot-home-menu-open"
+    ],
+    "user_impact": "Screen reader users may encounter a broken or uninformative image icon next to the 'Quick Help' button if the underlying alt text is missing or describes the file name rather than its function.",
+    "plain_language_explanation": "There is a small icon displayed next to 'Quick Help' that needs to be checked to ensure it has descriptive alternative text explaining its purpose.",
+    "recommended_fix": "Add clear and concise alt text to the image, such as alt=\"\" if it is purely decorative or alt=\"Help icon\" if it conveys meaning.",
+    "verification": "Inspect the HTML to verify the image has appropriate alt text, and test with a screen reader to ensure the announced description is meaningful."
+  },
+  {
+    "finding_id": "vision-checkout-default-001",
+    "status": "review_candidate",
+    "category": "label-clarity",
+    "severity": "serious",
+    "selector": "button",
+    "evidence_ids": [
+      "shot-checkout-default"
+    ],
+    "user_impact": "Screen reader users and other assistive technology users encountering this button will not know its function because it lacks visible text or an accessible name.",
+    "plain_language_explanation": "There is a small square button next to the credit card input field that has no visible label or icon description, making its purpose completely unknown to users who cannot see it.",
+    "recommended_fix": "Add an explicit accessible name to the button using an aria-label attribute (e.g., aria-label=\"Submit card\" or aria-label=\"Apply\") or include visible text inside the button element.",
+    "verification": "Inspect the button using a screen reader to verify that a clear and concise name is announced when the element receives focus."
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "finding_id": "button-name::home-default::#menu-btn",
+    "status": "confirmed_rule_violation",
+    "category": "button-name",
+    "severity": "critical",
+    "selector": "#menu-btn",
+    "evidence_ids": [
+      "axe-button-name",
+      "shot-home-default"
+    ],
+    "user_impact": "Screen reader users cannot determine the purpose of the button because it only contains an unlabelled icon inside an SVG, resulting in no accessible name being announced.",
+    "plain_language_explanation": "The button with the menu icon does not have any text or accessible label, making it impossible for people who use screen readers to know what the button does.",
+    "recommended_fix": "Add an `aria-label=\"Menu\"` attribute to the button element, or include a `<title>` element inside the SVG along with `aria-labelledby`.",
+    "verification": "Run the automated axe-core accessibility test again to confirm the 'button-name' rule violation is resolved, and verify with a screen reader that the button's purpose is correctly announced."
+  },
+  {
+    "finding_id": "image-alt::home-default::img",
+    "status": "confirmed_rule_violation",
+    "category": "image-alt",
+    "severity": "critical",
+    "selector": "img",
+    "evidence_ids": [
+      "axe-image-alt",
+      "shot-home-default"
+    ],
+    "user_impact": "Screen reader users will not know what the image represents or conveys because it lacks an alternative text description.",
+    "plain_language_explanation": "An image on the page is missing an 'alt' attribute, which is necessary for assistive technologies to describe the visual content to users who cannot see it.",
+    "recommended_fix": "Add an appropriate 'alt' attribute to the img element, for example: <img src=\"banner.png\" alt=\"Descriptive text of the banner\">\n",
+    "verification": "Re-run the automated accessibility scan to ensure the image-alt rule no longer reports a violation for this element, and verify with a screen reader that the alternative text is correctly announced."
+  },
+  {
+    "finding_id": "button-name::home-menu-open::#menu-btn",
+    "status": "confirmed_rule_violation",
+    "category": "button-name",
+    "severity": "critical",
+    "selector": "#menu-btn",
+    "evidence_ids": [
+      "axe-button-name",
+      "shot-home-menu-open"
+    ],
+    "user_impact": "Screen reader users and other assistive technology users will not be able to identify the purpose of this button because it contains only an empty SVG icon without any accessible text.",
+    "plain_language_explanation": "The menu button currently contains only a graphical icon (SVG) without any text description. When assistive technologies encounter this button, they cannot announce what the button does.",
+    "recommended_fix": "Add an accessible label to the button by including an aria-label attribute (e.g., aria-label=\"Menu\") or by including a visually hidden text span inside the button element.",
+    "verification": "Run an automated accessibility test using axe-core to ensure the button-name violation is resolved, and verify with a screen reader that the button's purpose is correctly announced."
+  },
+  {
+    "finding_id": "color-contrast::home-menu-open::a",
+    "status": "confirmed_rule_violation",
+    "category": "color-contrast",
+    "severity": "serious",
+    "selector": "a",
+    "evidence_ids": [
+      "axe-color-contrast",
+      "shot-home-menu-open"
+    ],
+    "user_impact": "Users with low vision or color blindness may find the link text difficult or impossible to read against the background, as light gray text on a white background lacks sufficient contrast.",
+    "plain_language_explanation": "The 'Go to Checkout' link uses a light gray color (#aaa) on a white background, which fails minimum accessibility contrast standards and makes it hard to read.",
+    "recommended_fix": "Change the text color of the link to a darker shade that meets the minimum contrast ratio of 4.5:1 against the white background, such as #595959 or darker.",
+    "verification": "Re-run the axe-core accessibility scan on the home menu open state to ensure the color contrast violation for the anchor element is resolved."
+  },
+  {
+    "finding_id": "image-alt::home-menu-open::img",
+    "status": "confirmed_rule_violation",
+    "category": "image-alt",
+    "severity": "critical",
+    "selector": "img",
+    "evidence_ids": [
+      "axe-image-alt",
+      "shot-home-menu-open"
+    ],
+    "user_impact": "Screen reader users and individuals who cannot load images will not receive any description or context regarding the banner image, making the visual content completely inaccessible.",
+    "plain_language_explanation": "The image element is missing an alternative text description (alt attribute), which is required so assistive technologies can read a description of the image to users who cannot see it.",
+    "recommended_fix": "Add an appropriate alt attribute to the img tag, for example: <img src=\"banner.png\" alt=\"Descriptive text of the banner\">, or use alt=\"\" if the image is purely decorative.",
+    "verification": "Re-run automated accessibility testing with axe-core to ensure the image-alt rule violation is resolved and verify with a screen reader that the image conveys the correct alternative text."
+  }
+]
