@@ -1,0 +1,310 @@
+[
+  {
+    "id": "button-name::home-default::#menu-btn",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-default",
+    "ruleId": "button-name",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag412"
+    ],
+    "selector": "#menu-btn",
+    "snippet": "<button id=\"menu-btn\"><svg width=\"16\" height=\"16\"></svg></button>",
+    "help": "Buttons must have discernible text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-default.png"
+  },
+  {
+    "id": "image-alt::home-default::img",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-default",
+    "ruleId": "image-alt",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag111"
+    ],
+    "selector": "img",
+    "snippet": "<img src=\"banner.png\">",
+    "help": "Images must have alternative text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-default.png"
+  },
+  {
+    "id": "button-name::home-menu-open::#menu-btn",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-menu-open",
+    "ruleId": "button-name",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag412"
+    ],
+    "selector": "#menu-btn",
+    "snippet": "<button id=\"menu-btn\"><svg width=\"16\" height=\"16\"></svg></button>",
+    "help": "Buttons must have discernible text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-menu-open.png"
+  },
+  {
+    "id": "color-contrast::home-menu-open::a",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-menu-open",
+    "ruleId": "color-contrast",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag2aa",
+      "wcag143"
+    ],
+    "selector": "a",
+    "snippet": "<a href=\"/checkout\" style=\"color:#aaa; background:#fff;\">Go to Checkout</a>",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-menu-open.png"
+  },
+  {
+    "id": "image-alt::home-menu-open::img",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-menu-open",
+    "ruleId": "image-alt",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag111"
+    ],
+    "selector": "img",
+    "snippet": "<img src=\"banner.png\">",
+    "help": "Images must have alternative text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-menu-open.png"
+  },
+  {
+    "id": "target-size::home-menu-open::a",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-menu-open",
+    "ruleId": "target-size",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag22aa",
+      "wcag258"
+    ],
+    "selector": "a",
+    "snippet": "<a href=\"/checkout\" style=\"color:#aaa; background:#fff;\">Go to Checkout</a>",
+    "help": "All touch targets must be 24px large, or leave sufficient space",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-menu-open.png"
+  },
+  {
+    "id": "target-size::home-menu-open::#open-modal",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-menu-open",
+    "ruleId": "target-size",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag22aa",
+      "wcag258"
+    ],
+    "selector": "#open-modal",
+    "snippet": "<button id=\"open-modal\">Quick Help</button>",
+    "help": "All touch targets must be 24px large, or leave sufficient space",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-menu-open.png"
+  },
+  {
+    "id": "button-name::home-modal-open::#menu-btn",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-modal-open",
+    "ruleId": "button-name",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag412"
+    ],
+    "selector": "#menu-btn",
+    "snippet": "<button id=\"menu-btn\"><svg width=\"16\" height=\"16\"></svg></button>",
+    "help": "Buttons must have discernible text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-modal-open.png"
+  },
+  {
+    "id": "color-contrast::home-modal-open::a",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-modal-open",
+    "ruleId": "color-contrast",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag2aa",
+      "wcag143"
+    ],
+    "selector": "a",
+    "snippet": "<a href=\"/checkout\" style=\"color:#aaa; background:#fff;\">Go to Checkout</a>",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-modal-open.png"
+  },
+  {
+    "id": "image-alt::home-modal-open::img",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-modal-open",
+    "ruleId": "image-alt",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag111"
+    ],
+    "selector": "img",
+    "snippet": "<img src=\"banner.png\">",
+    "help": "Images must have alternative text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-modal-open.png"
+  },
+  {
+    "id": "target-size::home-modal-open::a",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-modal-open",
+    "ruleId": "target-size",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag22aa",
+      "wcag258"
+    ],
+    "selector": "a",
+    "snippet": "<a href=\"/checkout\" style=\"color:#aaa; background:#fff;\">Go to Checkout</a>",
+    "help": "All touch targets must be 24px large, or leave sufficient space",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-modal-open.png"
+  },
+  {
+    "id": "target-size::home-modal-open::#open-modal",
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "home-modal-open",
+    "ruleId": "target-size",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag22aa",
+      "wcag258"
+    ],
+    "selector": "#open-modal",
+    "snippet": "<button id=\"open-modal\">Quick Help</button>",
+    "help": "All touch targets must be 24px large, or leave sufficient space",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "home-modal-open.png"
+  },
+  {
+    "id": "button-name::checkout-default::button",
+    "url": "http://localhost:3000/checkout",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "checkout-default",
+    "ruleId": "button-name",
+    "severity": "critical",
+    "wcagTags": [
+      "wcag2a",
+      "wcag412"
+    ],
+    "selector": "button",
+    "snippet": "<button><svg width=\"16\" height=\"16\"></svg></button>",
+    "help": "Buttons must have discernible text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "checkout-default.png"
+  },
+  {
+    "id": "color-contrast::checkout-default::div",
+    "url": "http://localhost:3000/checkout",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "state": "checkout-default",
+    "ruleId": "color-contrast",
+    "severity": "serious",
+    "wcagTags": [
+      "wcag2aa",
+      "wcag143"
+    ],
+    "selector": "div",
+    "snippet": "<div style=\"color:#aaa; background:#fff;\">Subtotal: $49.00</div>",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    "source": "axe-core",
+    "confidence": "high",
+    "screenshotPath": "checkout-default.png"
+  }
+]

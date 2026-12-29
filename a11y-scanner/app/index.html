@@ -5,10 +5,12 @@
   <title>A11y Reviewer Dashboard</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; color: #111; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     h1 { margin: 0; font-size: 20px; }
-    button { padding: 8px 14px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+    button, select, a.btn { padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #111; cursor: pointer; text-decoration: none; font-size: 13px; }
     button.primary { background: #111; color: #fff; border-color: #111; }
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; background: #fff; padding: 12px; border: 1px solid #e2e4e8; border-radius: 8px; }
+    .history { font-size: 13px; color: #4b5563; margin-bottom: 16px; }
     .card { background: #fff; border: 1px solid #e2e4e8; border-radius: 8px; padding: 16px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 260px; gap: 16px; }
     .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
     .badge { font-size: 12px; padding: 3px 8px; border-radius: 99px; background: #eef0f4; }
@@ -28,12 +30,41 @@
       <h1>Accessibility Reviewer Dashboard</h1>
       <div id="status" class="meta">Loading findings...</div>
     </div>
-    <button id="run-scan" class="primary">Run Async Scan</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn" href="/api/export?format=json">Export JSON</a>
+      <a class="btn" href="/api/export?format=csv">Export CSV</a>
+      <button id="run-scan" class="primary">Run Async Scan</button>
+    </div>
   </header>
 
+  <div class="toolbar">
+    <label class="meta">Severity:
+      <select id="filter-severity">
+        <option value="all">All</option>
+        <option value="critical">Critical</option>
+        <option value="serious">Serious</option>
+        <option value="moderate">Moderate</option>
+        <option value="minor">Minor</option>
+        <option value="none (vision-only)">Vision-only</option>
+      </select>
+    </label>
+    <label class="meta">Decision:
+      <select id="filter-decision">
+        <option value="all">All</option>
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="needs_fix">Needs Fix</option>
+        <option value="dismissed">Dismissed</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="history" class="history"></div>
   <main id="list"></main>
 
   <script>
+    let allItems = [];
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -42,12 +73,17 @@
         .replace(/"/g, '&quot;');
     }
 
-    async function loadResults() {
-      const res = await fetch('/api/results');
-      const data = await res.json();
-      const items = data.items || [];
-      document.getElementById('status').textContent = `${items.length} findings loaded`;
+    function renderList() {
+      const sev = document.getElementById('filter-severity').value;
+      const dec = document.getElementById('filter-decision').value;
 
+      const items = allItems.filter((item) => {
+        const matchSev = sev === 'all' || item.scanner_severity === sev;
+        const matchDec = dec === 'all' || item.human_decision === dec;
+        return matchSev && matchDec;
+      });
+
+      document.getElementById('status').textContent = `Showing ${items.length} of ${allItems.length} findings`;
       const list = document.getElementById('list');
       list.innerHTML = '';
 
@@ -93,6 +129,32 @@
         };
       });
     }
+
+    async function loadHistory() {
+      const res = await fetch('/api/history');
+      const data = await res.json();
+      const runs = data.history || [];
+      const el = document.getElementById('history');
+      if (!runs.length) {
+        el.textContent = 'Scan history: no async runs recorded yet.';
+        return;
+      }
+      const latest = runs.slice(0, 3).map((r) =>
+        `<code>${escapeHtml(r.id)}</code> (${escapeHtml(r.status)}, ${r.findingsCount} findings)`
+      ).join(' · ');
+      el.innerHTML = `<strong>Recent scans:</strong> ${latest}`;
+    }
+
+    async function loadResults() {
+      const res = await fetch('/api/results');
+      const data = await res.json();
+      allItems = data.items || [];
+      renderList();
+      loadHistory();
+    }
+
+    document.getElementById('filter-severity').onchange = renderList;
+    document.getElementById('filter-decision').onchange = renderList;
 
     document.getElementById('run-scan').onclick = async () => {
       const status = document.getElementById('status');

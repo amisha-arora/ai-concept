@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 const PORT = 4000;
 const RESULTS_DIR = path.resolve('evals', 'results');
 const DECISIONS_PATH = path.join(RESULTS_DIR, 'human-decisions.json');
+const HISTORY_PATH = path.join(RESULTS_DIR, 'scan-history.json');
 
 interface ScanJob {
   id: string;
@@ -42,6 +43,27 @@ function readBody(req: http.IncomingMessage): Promise<string> {
     req.on('end', () => resolve(body));
     req.on('error', reject);
   });
+}
+
+function recordScanHistory(job: ScanJob) {
+  const history = readJson<any[]>(HISTORY_PATH, []);
+  const findingsCount = readJson<any[]>(path.join(RESULTS_DIR, 'normalized-findings.json'), []).length;
+  history.unshift({
+    id: job.id,
+    status: job.status,
+    startedAt: job.startedAt,
+    finishedAt: job.finishedAt,
+    findingsCount,
+  });
+  fs.mkdirSync(RESULTS_DIR, { recursive: true });
+  fs.writeFileSync(HISTORY_PATH, JSON.stringify(history.slice(0, 20), null, 2));
+}
+
+function toCsv(items: any[]): string {
+  const headers = ['id', 'type', 'state', 'selector', 'scanner_severity', 'ai_priority', 'human_decision', 'human_note'];
+  const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = items.map((item) => headers.map((h) => esc(item[h])).join(','));
+  return [headers.join(','), ...rows].join('\n');
 }
 
 function loadMergedResults() {
@@ -172,6 +194,7 @@ const server = http.createServer(async (req, res) => {
         job.status = err ? 'failed' : 'completed';
         job.finishedAt = new Date().toISOString();
         job.exitCode = err ? 1 : 0;
+        recordScanHistory(job);
       }
     );
 
@@ -202,6 +225,32 @@ const server = http.createServer(async (req, res) => {
     }
     res.writeHead(200, { 'Content-Type': 'image/png' });
     res.end(fs.readFileSync(imgPath));
+    return;
+  }
+
+  // 7. Get scan history
+  if (req.method === 'GET' && url.pathname === '/api/history') {
+    sendJson(res, 200, { history: readJson<any[]>(HISTORY_PATH, []) });
+    return;
+  }
+
+  // 8. Export merged results as JSON or CSV
+  if (req.method === 'GET' && url.pathname === '/api/export') {
+    const format = url.searchParams.get('format') === 'csv' ? 'csv' : 'json';
+    const items = loadMergedResults();
+    if (format === 'csv') {
+      res.writeHead(200, {
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="a11y-report.csv"',
+      });
+      res.end(toCsv(items));
+    } else {
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="a11y-report.json"',
+      });
+      res.end(JSON.stringify(items, null, 2));
+    }
     return;
   }
 

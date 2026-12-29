@@ -1,0 +1,23 @@
+[
+  {
+    "id": "6a443d32",
+    "status": "failed",
+    "startedAt": "2026-12-29T14:37:30.900Z",
+    "finishedAt": "2026-12-29T14:37:36.246Z",
+    "findingsCount": 14
+  },
+  {
+    "id": "3ddf2d77",
+    "status": "failed",
+    "startedAt": "2026-12-29T14:37:29.712Z",
+    "finishedAt": "2026-12-29T14:37:35.953Z",
+    "findingsCount": 14
+  },
+  {
+    "id": "2c7f8516",
+    "status": "failed",
+    "startedAt": "2026-12-29T14:34:33.850Z",
+    "finishedAt": "2026-12-29T14:34:41.962Z",
+    "findingsCount": 14
+  }
+]
