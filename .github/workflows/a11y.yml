@@ -1,0 +1,37 @@
+name: Accessibility Scan
+
+on:
+  pull_request:
+    paths:
+      - 'a11y-scanner/**'
+      - '.github/workflows/a11y.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  a11y-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: a11y-scanner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: a11y-scanner/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/site-scan.spec.ts --project=chromium
+      - name: Upload scan evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-evidence
+          path: |
+            a11y-scanner/evals/results/*.json
+            a11y-scanner/evals/results/*.png
